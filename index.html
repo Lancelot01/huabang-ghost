@@ -18,7 +18,7 @@
  if(st!=='pc'&&st!=='mobile')st='';V.pref=q||st;V.mob=V.pref?V.pref==='mobile':V.auto;
  document.documentElement.classList.add(V.mob?'mob':'pc');window.HB_VIEW=V;})();
 </script>
-<title>抽鬼牌：權衡之爭 v4.17｜盛時結黨營私，衰時棄卒保身。</title>
+<title>抽鬼牌：權衡之爭 v4.18｜盛時結黨營私，衰時棄卒保身。</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2760%27%20height%3D%2760%27%20rx%3D%2710%27%20fill%3D%27%235a1712%27%20stroke%3D%27%23e2b866%27%20stroke-width%3D%274%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-size%3D%2738%27%20text-anchor%3D%27middle%27%20fill%3D%27%23f6d692%27%20font-family%3D%27serif%27%3E%E6%AC%8A%3C/text%3E%3C/svg%3E">
 <style>
 :root{--gold:#e8c96f;--gold2:#9d8140;--text:#fff2bd;--muted:#d6c99c;--red:#c62828;--green:#7dff9b;--panel:rgba(3,26,19,.88)}
@@ -111,7 +111,8 @@ select,.btn{height:40px;border-radius:10px;border:2px solid var(--gold);backgrou
 #stageHead b{color:#ffe27e}
 #stage{position:absolute;left:14px;right:14px;top:32px;height:122px}
 #stage .card{position:absolute;top:0;transition:left .25s}
-#stage .card.pop{animation:stagePop .4s ease-out}
+/* v4.18 展示區剛落下的牌用專用類別（舊名 pop 會套到飄字的全域樣式，花色被放大） */
+#stage .card.stg-pop{animation:stagePop .4s ease-out}
 @keyframes stagePop{0%{transform:scale(1.28);filter:drop-shadow(0 0 14px #ffe27e)}100%{transform:scale(1)}}
 #stageCap{position:absolute;left:10px;right:10px;bottom:5px;font-size:19px;font-weight:900;text-align:center;white-space:nowrap;overflow:hidden}
 #stageCap b{color:#ffe27e}
@@ -1012,7 +1013,7 @@ html.mob .tsVs .q{font-size:32px}
  <div id="table"></div>
  <svg id="arrows" viewBox="0 0 1920 1080"></svg>
  <header id="hdr">
-  <div class="brand"><span class="logo" aria-hidden="true">權</span><div><div class="t1">抽鬼牌：權衡之爭</div><span class="lobby-brand">抽鬼牌：權衡之爭</span><div class="t2">v4.17<span class="edition-name">｜盛時結黨營私，衰時棄卒保身</span></div></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true">權</span><div><div class="t1">抽鬼牌：權衡之爭</div><span class="lobby-brand">抽鬼牌：權衡之爭</span><div class="t2">v4.18<span class="edition-name">｜盛時結黨營私，衰時棄卒保身</span></div></div></div>
   <div id="ruleBadge" class="badge">變體規則</div>
   <div class="tools">
    <label id="ruleTools">規則 <select id="ruleSel"><option value="variant">權衡之爭（變體）</option><option value="standard">正規（單鬼）</option></select></label>
@@ -1639,7 +1640,7 @@ function renderStack(){
 function renderStage(){
  const g=UI.game;if(!g)return;const st=UI.stage,pairs=st?st.pairs:[],n=pairs.length,W=560,pw=112,step=n>1?Math.min(124,(W-pw)/(n-1)):0;
  $('stageHead').innerHTML=n?`<b>${st.p.name}</b> 棄掉的牌（${n} 對）`:'展示區';
- $('stage').innerHTML=pairs.map((pp,k)=>[pp.a,pp.b].map((c,j)=>cardHTML(c,'md',false,(UI.fly.has(c.id)?'ghost ':'')+(UI.stagePop===pp.a.id?'pop':''),`data-id="${c.id}" style="left:${k*step+j*28}px;z-index:${k*2+j}"`)).join('')).join('');
+ $('stage').innerHTML=pairs.map((pp,k)=>[pp.a,pp.b].map((c,j)=>cardHTML(c,'md',false,(UI.fly.has(c.id)?'ghost ':'')+(UI.stagePop===pp.a.id?'stg-pop':''),`data-id="${c.id}" style="left:${k*step+j*28}px;z-index:${k*2+j}"`)).join('')).join('');
  const sc=UI.stageCap;$('stageCap').innerHTML=sc?(sc.sum?`<b>${sc.p.name}</b> 棄牌結束：共 ${sc.n} 對，收進棄牌堆`:`<b>${sc.p.name}</b> 棄掉一對　${chip(sc.a)}${chip(sc.b)}`):(n?'':'<span class="hint">棄掉的牌先放在這裡，回合結束收進左邊的棄牌堆</span>');
 }
 function openPileView(){
